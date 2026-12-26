@@ -31,6 +31,17 @@ class Trial(unittest.TestCase):
         self.assertEqual(proc.returncode, code, proc.stderr + proc.stdout)
         return proc
 
+    def test_chinese_status_in_captured_output(self):
+        # Emulate a legacy Python pipe encoding, without enabling Python UTF-8 mode.
+        env = dict(os.environ, PYTHONUTF8="0", PYTHONIOENCODING="gbk", PYTHONNOUSERSITE="1")
+        for script, args, label in ((SCAFFOLD, ["动作预测 入门"], "动作预测 入门"),
+                                    (DOCTOR, [], "内存")):
+            process = subprocess.run([sys.executable, str(script), *args], cwd=self.cwd,
+                                     env=env, capture_output=True, timeout=30)
+            self.assertEqual(process.returncode, 0, process.stderr)
+            self.assertIn(label, process.stdout.decode("utf-8"))
+        self.assertTrue((self.cwd / "projects/动作预测 入门/README.md").is_file())
+
     def test_new_project_uses_cwd_and_keeps_unicode(self):
         for name in ("动作预测", "动作预测 第二组"):
             self.invoke(SCAFFOLD, name)

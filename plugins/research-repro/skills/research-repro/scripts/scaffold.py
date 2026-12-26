@@ -65,5 +65,5 @@ def main():
 if __name__ == "__main__":
     for output in (sys.stdout, sys.stderr):
         if hasattr(output, "reconfigure"):
-            output.reconfigure(errors="backslashreplace")
+            output.reconfigure(encoding="utf-8", errors="backslashreplace")
     sys.exit(main())

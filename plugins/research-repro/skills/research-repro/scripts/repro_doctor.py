@@ -138,6 +138,7 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--torch-worker"]:
         torch_worker()
     else:
-        if hasattr(sys.stdout, "reconfigure"):
-            sys.stdout.reconfigure(errors="backslashreplace")
+        for output in (sys.stdout, sys.stderr):
+            if hasattr(output, "reconfigure"):
+                output.reconfigure(encoding="utf-8", errors="backslashreplace")
         sys.exit(main())

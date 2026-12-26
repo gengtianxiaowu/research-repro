@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "research-repro",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "中文科研复现助手，帮助核对论文与实现、排查训练问题、设计消融和记录评估证据。",
   "author": {"name": "research-repro contributors"},
   "homepage": "https://github.com/gengtianxiaowu/research-repro",

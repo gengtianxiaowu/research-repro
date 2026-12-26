@@ -2,20 +2,20 @@
 
 把“复现这篇论文”拆成可验证的问题。可以从空仓库开始，也可以带着一条报错、一张结果表或半途停下的实验回来继续。
 
-[下载 v2.0.0](https://github.com/gengtianxiaowu/research-repro/releases/tag/v2.0.0) · [技能入口](plugins/research-repro/skills/research-repro/SKILL.md) · [使用示例](docs/prompts.md) · [36 周可选路线](plugins/research-repro/skills/research-repro/references/roadmap.md) · [MIT](LICENSE)
+[下载 v2.0.1](https://github.com/gengtianxiaowu/research-repro/releases/tag/v2.0.1) · [技能入口](plugins/research-repro/skills/research-repro/SKILL.md) · [使用示例](docs/prompts.md) · [36 周可选路线](plugins/research-repro/skills/research-repro/references/roadmap.md) · [MIT](LICENSE)
 
 > **试一句**　用 `$research-repro` 只读检查当前仓库。追踪一个样本从输入到损失的路径，给出对应的文件和函数，区分推断和实测。不要安装依赖或启动训练。
 
 ## 安装
 
-选一种安装方式即可，避免插件和独立技能重复加载。说明与模板只需支持技能的客户端。两个辅助脚本使用 Python 3.9+ 标准库，只有主动探测 PyTorch 才需要目标环境安装 torch。
+选一种安装方式即可，避免插件和独立技能重复加载。说明与模板只需支持技能的客户端。两个辅助脚本使用 Python 3.9+ 标准库，终端输出统一使用 UTF-8，只有主动探测 PyTorch 才需要目标环境安装 torch。
 
 ### 方式一 · 用 Codex CLI 从 GitHub 安装
 
-需要能访问本仓库的 Git 账号，且 `codex plugin --help` 列出了 `marketplace` 和 `add`。以下命令固定安装 v2.0.0。
+需要能访问本仓库的 Git 账号，且 `codex plugin --help` 列出了 `marketplace` 和 `add`。以下命令固定安装 v2.0.1。
 
 ```sh
-codex plugin marketplace add gengtianxiaowu/research-repro --ref v2.0.0
+codex plugin marketplace add gengtianxiaowu/research-repro --ref v2.0.1
 codex plugin add research-repro@research-repro-kit
 codex plugin list --marketplace research-repro-kit
 ```
@@ -35,9 +35,9 @@ codex plugin add research-repro@research-repro-kit
 
 | 文件 | 解压后 | 用途 |
 |---|---|---|
-| [research-repro-plugin-v2.0.0.zip](https://github.com/gengtianxiaowu/research-repro/releases/download/v2.0.0/research-repro-plugin-v2.0.0.zip) | 根目录含 `plugin.json`、`skills/` 和许可 | 供支持插件 ZIP 导入的客户端使用，不含仓库插件源 |
-| [research-repro-skill-v2.0.0.zip](https://github.com/gengtianxiaowu/research-repro/releases/download/v2.0.0/research-repro-skill-v2.0.0.zip) | `research-repro/SKILL.md` 和配套文件 | 手动安装独立技能 |
-| [SHA256SUMS.txt](https://github.com/gengtianxiaowu/research-repro/releases/download/v2.0.0/SHA256SUMS.txt) | 两个压缩包的 SHA-256 | 核对下载文件完整性 |
+| [research-repro-plugin-v2.0.1.zip](https://github.com/gengtianxiaowu/research-repro/releases/download/v2.0.1/research-repro-plugin-v2.0.1.zip) | 根目录含 `plugin.json`、`skills/` 和许可 | 供支持插件 ZIP 导入的客户端使用，不含仓库插件源 |
+| [research-repro-skill-v2.0.1.zip](https://github.com/gengtianxiaowu/research-repro/releases/download/v2.0.1/research-repro-skill-v2.0.1.zip) | `research-repro/SKILL.md` 和配套文件 | 手动安装独立技能 |
+| [SHA256SUMS.txt](https://github.com/gengtianxiaowu/research-repro/releases/download/v2.0.1/SHA256SUMS.txt) | 两个压缩包的 SHA-256 | 核对下载文件完整性 |
 
 手动安装时，把独立包中的整个 `research-repro` 文件夹复制到技能根目录。Codex 可用 `~/.codex/skills/`（如配置了 `CODEX_HOME`，使用其下的 `skills/`）或项目的 `.agents/skills/`。Claude Code 项目可放入 `.claude/skills/`。若已有同名版本，请先备份再更新。确保 `SKILL.md` 只隔一层项目名，重开会话。未提供技能加载的聊天工具可使用[便携提示词](docs/prompts.md)。
 
