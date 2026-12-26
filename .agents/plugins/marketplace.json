@@ -1,0 +1,12 @@
+{
+  "name": "research-repro-kit",
+  "interface": {"displayName": "Research Repro Kit"},
+  "plugins": [
+    {
+      "name": "research-repro",
+      "source": {"source": "local", "path": "./plugins/research-repro"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    }
+  ]
+}

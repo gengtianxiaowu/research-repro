@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "research-repro",
+  "version": "2.0.0",
+  "description": "中文科研复现助手，帮助核对论文与实现、排查训练问题、设计消融和记录评估证据。",
+  "author": {"name": "research-repro contributors"},
+  "homepage": "https://github.com/gengtianxiaowu/research-repro",
+  "repository": "https://github.com/gengtianxiaowu/research-repro",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Research Repro · 科研复现",
+        "shortDescription": "从论文和代码定位复现起点，核对实验条件，整理可复查的结果",
+        "longDescription": "从已有证据继续复现。按需进行环境自检、论文与代码对照、小数据训练诊断和消融评估，支持事件预测、数字人和按掌握度调整的学习计划。",
+        "developerName": "research-repro contributors",
+        "category": "Productivity",
+        "capabilities": ["Interactive", "Read", "Write"],
+        "defaultPrompt": [
+          "根据当前仓库和已有实验日志，判断哪些论文结果已经验证，找出成本最低的下一步。",
+          "检查我的消融表，标出不能直接比较的行并说明需要补哪些证据。"
+        ]
+      }
+    }
+  }
+}

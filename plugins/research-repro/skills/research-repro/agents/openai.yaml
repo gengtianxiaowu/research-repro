@@ -1,0 +1,4 @@
+interface:
+  display_name: "科研复现 · Research Repro"
+  short_description: "对齐论文与代码，排查训练问题，设计消融并核对复现实验的证据"
+  default_prompt: "用 $research-repro 检查当前仓库的复现进度，列出已验证的证据和下一步最小实验。"
